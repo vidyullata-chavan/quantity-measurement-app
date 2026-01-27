@@ -1,0 +1,7 @@
+Notes.txt
+
+# Visual Studio Code
+.vscode/*
+
+# System files
+.DS_Store
