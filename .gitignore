@@ -3,6 +3,7 @@ Notes.txt
 ### IntelliJ IDEA ###
 .idea/
 out/
+lib/
 !**/src/main/**/out/
 !**/src/test/**/out/
 

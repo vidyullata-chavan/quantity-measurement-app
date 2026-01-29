@@ -1,6 +1,8 @@
 package main.java.com.apps.quantitymeasurement;
 
 
+import java.util.Objects;
+
 public class QuantityMeasurementApp {
 
     public static class Feet {
@@ -12,11 +14,12 @@ public class QuantityMeasurementApp {
 
         @Override
         public boolean equals(Object obj) {
-            if (this == obj) {
-                return true;
-            }
             if (obj == null) {
                 return false;
+            }
+
+            if (this == obj) {
+                return true;
             }
 
             if (getClass() != obj.getClass()) {
