@@ -27,10 +27,10 @@ public class Length {
         if (obj == null) {
             return false;
         }
-        if (unit == null || ((Length) obj).unit == null) {
+        if (getClass() != obj.getClass()) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
+        if (unit == null || ((Length) obj).unit == null) {
             return false;
         }
         if (this == obj) {
