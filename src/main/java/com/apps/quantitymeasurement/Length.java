@@ -3,46 +3,88 @@ package main.java.com.apps.quantitymeasurement;
 import main.java.com.apps.quantitymeasurement.constants.LengthUnit;
 
 public class Length {
-    private double value;
-    private LengthUnit unit;
+    private final double value;
+    private final LengthUnit unit;
 
     public Length(double value, LengthUnit unit) {
         this.value = value;
         this.unit = unit;
     }
 
-    // convert to base unit (inches)
+    /**
+     * convert this length value to base unit (inches)
+     * with rounding to two decimal places across all conversions and comparisons
+     * @return the length value in inches, rounded to two decimal places
+     */
     private double convertToBaseUnit() {
-        return value * unit.getConversionFactor();
+        return Math.round(this.value * this.unit.getConversionFactor() * 100.0) / 100.0;
     }
 
-    // compare two length obj for equality based on their value
+    /**
+     * Compares two {@code Length} objects for equality based on their unit values
+     * @param thatLength the object to compare with
+     * @return {@code true} if both represents same physical distance in inches {@code false} otherwise
+     */
     public boolean compare(Length thatLength) {
-        double conVal = convertToBaseUnit();
-        return Double.compare( conVal, thatLength.convertToBaseUnit()) == 0;
+        double thisInBase = this.convertToBaseUnit();
+        double thatInBase = thatLength.convertToBaseUnit();
+        return Double.compare(thisInBase, thatInBase) == 0;
+    }
+
+    /**
+     * Checks equality between this {@code Length} and another object
+     * @param obj to compare with this {@code Length}
+     * @return {@code true} if both represent same length in base unit (inches), {@code false} otherwise
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        if (unit == null || ((Length) obj).unit == null) {
+            throw new IllegalArgumentException("Target unit must not be null");
+        }
+        Length thatLength = (Length) obj;
+        return this.compare(thatLength);
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        if (unit == null || ((Length) obj).unit == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        Length feetVal = (Length) obj;
-        return compare(feetVal);
+    public int hashCode() {
+        return Double.valueOf(convertToBaseUnit()).hashCode();
     }
 
+
+    /**
+     * Convert this length to the specified target unit
+     * @param targetUnit the unit to convert this length into; must not be null
+     * @return a new {@code Length} representing the same physical length in {@code targetUnit}
+     * with the numeric value rounded to two decimal places
+     * @throws IllegalArgumentException if {@code targetUnit} is null
+     */
+    public Length convertTo(LengthUnit targetUnit) {
+        if (targetUnit == null) {
+            throw new IllegalArgumentException("Target unit must not be null");
+        }
+        double valueInBase = this.convertToBaseUnit();
+        double convertedValue = Math.round((valueInBase / targetUnit.getConversionFactor()) * 100.0) / 100.0;
+        return new Length(convertedValue, targetUnit);
+    }
+
+    @Override
+    public String toString() {
+        return "Length{" +
+                "value=" + value +
+                ", unit=" + unit +
+                '}';
+    }
+
+    // main method for standalone testing
     public static void main(String[] args) {
-        Length length1 = new Length(1.0, LengthUnit.FEET);
-        Length length2 = new Length(12.0, LengthUnit.INCHES);
-        System.out.println("Are lengths equal? " + length1.equals(length2));
+        Length lengthInFeet = new Length(1.0, LengthUnit.FEET);
+        Length lengthInInches = new Length(12.0, LengthUnit.INCH);
+
+        System.out.println("Comparing 1 foot and 12 inches: " + lengthInFeet.compare(lengthInInches));
+
+        Length convertedLength = lengthInFeet.convertTo(LengthUnit.INCH);
+        System.out.println("1 foot in inches: " + convertedLength);
     }
 }
