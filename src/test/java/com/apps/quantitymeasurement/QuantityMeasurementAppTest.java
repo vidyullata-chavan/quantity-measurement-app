@@ -307,4 +307,13 @@ public class QuantityMeasurementAppTest {
         Length expected = new Length(14.00, LengthUnit.INCH);
         assertTrue(demonstrateLengthEquality(actual, expected));
     }
+
+    @Test
+    public void testAddition_FeetAndInch_WithTargetUnitSpecified(){
+        Length val1 = new Length(1.00, LengthUnit.FEET);
+        Length val2 = new Length(24.00, LengthUnit.INCH);
+        Length actual = demonstrateLengthAdditionWithTargetUnit(val1, val2, LengthUnit.FEET);
+        Length expected = new Length(3.00, LengthUnit.FEET);
+        assertTrue(demonstrateLengthEquality(actual, expected));
+    }
 }
