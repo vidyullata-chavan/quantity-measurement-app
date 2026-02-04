@@ -17,7 +17,7 @@ public class Length {
      * @return the length value in inches, rounded to two decimal places
      */
     private double convertToBaseUnit() {
-        return Math.round(this.value * this.unit.getConversionFactor() * 100.0) / 100.0;
+        return this.unit.convertToBaseUnit(this.value);
     }
 
     /**
@@ -116,7 +116,7 @@ public class Length {
      * @return the converted length value in the target unit, rounded to two decimal places
      */
     private double convertFromBaseToTargetUnit(double lengthInInches, LengthUnit targetUnit) {
-        return Math.round((lengthInInches / targetUnit.getConversionFactor()) * 100.0) / 100.0;
+        return targetUnit.convertFromBaseToTargetUnit(lengthInInches);
     }
 
     @Override
