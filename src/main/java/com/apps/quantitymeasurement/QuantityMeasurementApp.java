@@ -49,40 +49,28 @@ public class QuantityMeasurementApp {
         return length.convertTo(toUnit);    
     }
 
-    // Main method to demonstrate extended unit support
+    /**
+     * Demonstrate addition of second QuantityLength to first QuantityLength
+     * @param length1 the first QuantityLength instance
+     * @param length2 the second QuantityLength instance
+     * @return a new QuantityLength instance representing the sum of the two
+     */
+    public static Length demonstrateLengthAddition(Length length1, Length length2) {
+        return length1.add(length2);
+    }
+
+    /**
+     * Main method to demonstrate extended unit support
+     * Tests each of the implemented functionalities
+     * @param args command line arguments
+     */
     public static void main(String[] args) {
-        Length lengthInFeet = new Length(1.0, LengthUnit.FEET);
+        System.out.println("Quantity Measurement Application with Extended Unit Support");
+        Length lengthInFeet = new Length(1.0, LengthUnit.YARD);
         Length lengthInInches = new Length(12.0, LengthUnit.INCH);
-
-        System.out.println("Are 1 foot and 12 inches equal? " +
-                demonstrateLengthEquality(lengthInFeet, lengthInInches));
-
-        Length lengthInYards = new Length(1.0, LengthUnit.YARD);
-        Length lengthInFeet2 = new Length(3.0, LengthUnit.FEET);
-
-        System.out.println("Are 1 yard and 3 feet equal? " +
-                demonstrateLengthEquality(lengthInYards, lengthInFeet2));
-
-        Length lengthInCm = new Length(2.54, LengthUnit.CM);
-        Length lengthInInches2 = new Length(1.0, LengthUnit.INCH);
-
-        System.out.println("Are 2.54 cm and 1 inch equal? " +
-                demonstrateLengthEquality(lengthInCm, lengthInInches2));
-
-        // Demonstrate conversion
-        Length convertedLength = demonstrateLengthConversion(-1.0, LengthUnit.FEET, LengthUnit.INCH);
-        System.out.println("1 foot in inches: " + convertedLength);
-
-        convertedLength = demonstrateLengthConversion(lengthInYards, LengthUnit.INCH);
-        System.out.println("1 yard in inches: " + convertedLength);
-
-        convertedLength = demonstrateLengthConversion(1.0, LengthUnit.YARD, LengthUnit.FEET);
-        System.out.println("1 yard in feet: " + convertedLength);
-
-        convertedLength = demonstrateLengthConversion(1.0, LengthUnit.YARD, LengthUnit.CM);
-        System.out.println("1 yard in cm: " + convertedLength);
-
-        convertedLength = demonstrateLengthConversion(1.0, LengthUnit.INCH, LengthUnit.CM);
-        System.out.println("1 inch in cm: " + convertedLength);
+        System.out.println("Demonstrating equality: " + demonstrateLengthEquality(lengthInFeet, lengthInInches));
+        System.out.println("Demonstrating comparison: " + demonstrateLengthComparison(lengthInFeet, lengthInInches));
+        System.out.println("Demonstrating conversion: " + demonstrateLengthConversion(1.0, LengthUnit.FEET, LengthUnit.INCH));
+        System.out.println("Demonstrating addition: " + demonstrateLengthAddition(lengthInFeet, lengthInInches));
     }
 }
