@@ -71,20 +71,40 @@ public class Length {
     /**
      * Adds another {@code Length} to this one
      * @param thatLength the {@code Length} to add
-     * @return a new Length representing the sum in base unit
+     * @return a new {@code Length} representing the sum in base unit
      */
     public Length add(Length thatLength) {
         if (thatLength == null) {
             throw new IllegalArgumentException("Length to add must not be null");
         }
+        return addAndConvert(thatLength, LengthUnit.INCH);
+    }
+
+    /**
+     * Adding length to this length with target unit specification
+     * @param length the {@code Length} to add
+     * @param targetUnit the unit to return the sum in
+     * @return a new {@code Length} representing the sum in specified target unit
+     */
+    public Length add(Length length, LengthUnit targetUnit) {
+        if (targetUnit == null) {
+            throw new IllegalArgumentException("Target unit must not be null");
+        }
+        return addAndConvert(length, targetUnit);
+    }
+
+    /**
+     * Private utility method to perform addition conversion on base unit value
+     * Used by add {@link #add(Length)} and {}
+     * @param length the {@code Length} to add
+     * @param targetUnit the unit to return the sum in
+     * @return a new {@code Length} representing the sum in specified target unit
+     */
+    private Length addAndConvert(Length length, LengthUnit targetUnit) {
         double thisInBase = this.convertToBaseUnit();
-        double thatInBase = thatLength.convertToBaseUnit();
+        double thatInBase = length.convertToBaseUnit();
         double sumInBase = thisInBase + thatInBase;
-        return new Length(convertFromBaseToTargetUnit(sumInBase, LengthUnit.INCH), LengthUnit.INCH);
-        // double thisInBase = this.convertToBaseUnit();
-        // double thatInBase = thatLength.convertToBaseUnit();
-        // double sumInBase = thisInBase + thatInBase;
-        // return new Length(convertFromBaseToTargetUnit(sumInBase, this.unit), this.unit);
+        return new Length(convertFromBaseToTargetUnit(sumInBase, targetUnit), targetUnit);
     }
 
 
@@ -95,7 +115,7 @@ public class Length {
      * @param targetUnit the unit to convert the length into
      * @return the converted length value in the target unit, rounded to two decimal places
      */
-    public double convertFromBaseToTargetUnit(double lengthInInches, LengthUnit targetUnit) {
+    private double convertFromBaseToTargetUnit(double lengthInInches, LengthUnit targetUnit) {
         return Math.round((lengthInInches / targetUnit.getConversionFactor()) * 100.0) / 100.0;
     }
 

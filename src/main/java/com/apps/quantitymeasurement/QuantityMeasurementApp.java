@@ -58,6 +58,9 @@ public class QuantityMeasurementApp {
     public static Length demonstrateLengthAddition(Length length1, Length length2) {
         return length1.add(length2);
     }
+    public static Length demonstrateLengthAdditionWithTargetUnit(Length length1, Length length2, LengthUnit targetUnit) {
+        return length1.add(length2, targetUnit);
+    }
 
     /**
      * Main method to demonstrate extended unit support
@@ -72,5 +75,6 @@ public class QuantityMeasurementApp {
         System.out.println("Demonstrating comparison: " + demonstrateLengthComparison(lengthInFeet, lengthInInches));
         System.out.println("Demonstrating conversion: " + demonstrateLengthConversion(1.0, LengthUnit.FEET, LengthUnit.INCH));
         System.out.println("Demonstrating addition: " + demonstrateLengthAddition(lengthInFeet, lengthInInches));
+        System.out.println("Demonstrating addition: " + demonstrateLengthAdditionWithTargetUnit(lengthInFeet, lengthInInches, LengthUnit.FEET));
     }
 }
