@@ -65,8 +65,38 @@ public class Length {
             throw new IllegalArgumentException("Target unit must not be null");
         }
         double valueInBase = this.convertToBaseUnit();
-        double convertedValue = Math.round((valueInBase / targetUnit.getConversionFactor()) * 100.0) / 100.0;
-        return new Length(convertedValue, targetUnit);
+        return new Length(convertFromBaseToTargetUnit(valueInBase, targetUnit), targetUnit);
+    }
+
+    /**
+     * Adds another {@code Length} to this one
+     * @param thatLength the {@code Length} to add
+     * @return a new Length representing the sum in base unit
+     */
+    public Length add(Length thatLength) {
+        if (thatLength == null) {
+            throw new IllegalArgumentException("Length to add must not be null");
+        }
+        double thisInBase = this.convertToBaseUnit();
+        double thatInBase = thatLength.convertToBaseUnit();
+        double sumInBase = thisInBase + thatInBase;
+        return new Length(convertFromBaseToTargetUnit(sumInBase, LengthUnit.INCH), LengthUnit.INCH);
+        // double thisInBase = this.convertToBaseUnit();
+        // double thatInBase = thatLength.convertToBaseUnit();
+        // double sumInBase = thisInBase + thatInBase;
+        // return new Length(convertFromBaseToTargetUnit(sumInBase, this.unit), this.unit);
+    }
+
+
+    /**
+     * Converts a length value from the base unit (inches) to the specified target unit.
+     * Contains common code from add and convertTo method to avoid duplication
+     * @param lengthInInches the length value in inches to convert
+     * @param targetUnit the unit to convert the length into
+     * @return the converted length value in the target unit, rounded to two decimal places
+     */
+    public double convertFromBaseToTargetUnit(double lengthInInches, LengthUnit targetUnit) {
+        return Math.round((lengthInInches / targetUnit.getConversionFactor()) * 100.0) / 100.0;
     }
 
     @Override

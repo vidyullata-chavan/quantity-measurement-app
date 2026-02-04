@@ -4,8 +4,7 @@ import main.java.com.apps.quantitymeasurement.Length;
 import main.java.com.apps.quantitymeasurement.constants.LengthUnit;
 import org.junit.Test;
 
-import static main.java.com.apps.quantitymeasurement.QuantityMeasurementApp.demonstrateLengthConversion;
-import static main.java.com.apps.quantitymeasurement.QuantityMeasurementApp.demonstrateLengthEquality;
+import static main.java.com.apps.quantitymeasurement.QuantityMeasurementApp.*;
 import static org.junit.Assert.*;
 
 public class QuantityMeasurementAppTest {
@@ -297,5 +296,15 @@ public class QuantityMeasurementAppTest {
         Length val = demonstrateLengthConversion(-10.00, LengthUnit.FEET, LengthUnit.INCH);
         Length expectedVal = new Length(-120.00, LengthUnit.INCH);
         assertTrue(demonstrateLengthEquality(val, expectedVal));
+    }
+
+    // test addition
+    @Test
+    public void testAddition_FeetAndInch(){
+        Length val1 = new Length(1.00, LengthUnit.FEET);
+        Length val2 = new Length(2.00, LengthUnit.INCH);
+        Length actual = demonstrateLengthAddition(val1, val2);
+        Length expected = new Length(14.00, LengthUnit.INCH);
+        assertTrue(demonstrateLengthEquality(actual, expected));
     }
 }
