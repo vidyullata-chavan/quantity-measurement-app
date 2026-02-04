@@ -15,4 +15,12 @@ public enum LengthUnit {
     public double getConversionFactor() {
         return conversionFactor;
     }
+
+    public double convertToBaseUnit(double value) {
+        return Math.round(value * this.getConversionFactor() * 100.0) / 100.0;
+    }
+
+    public double convertFromBaseToTargetUnit(double baseValue) {
+        return Math.round((baseValue / this.getConversionFactor()) * 100.0) / 100.0;
+    }
 }
