@@ -69,7 +69,7 @@ public class QuantityMeasurementApp {
         return length1.add(length2, targetUnit);
     }
 
-    // New methods for weight functionality
+    // Methods for weight functionality
 
     /**
      * Demonstrate weight equality between to Weight instances
@@ -138,6 +138,75 @@ public class QuantityMeasurementApp {
         return weight1.add(weight2, targetUnit);
     }
 
+    // New methods for volume functionality
+
+    /**
+     * Demonstrate weight equality between to Weight instances
+     * @param volume1 the first QuantityWeight instance
+     * @param volume2 the second QuantityWeight instance
+     * @return true if the two weights are equal, false otherwise
+     */
+    public static boolean demonstrateVolumeEquality(Quantity<VolumeUnit> volume1, Quantity<VolumeUnit> volume2) {
+        return volume1.equals(volume2);
+    }
+
+
+    /**
+     * Demonstrate weight equality between to QuantityWeight instances
+     * @param volume1 the first QuantityWeight instance
+     * @param volume2 the second QuantityWeight instance
+     * @return true if the two weights are equal, false otherwise
+     */
+    public static boolean demonstrateVolumeComparison(Quantity<VolumeUnit> volume1, Quantity<VolumeUnit> volume2) {
+        return volume1.compare(volume2);
+    }
+
+
+    /**
+     * Demonstrate weight conversion from one unit to another
+     * @param value the weight value to convert
+     * @param fromUnit the unit of the value
+     * @param toUnit the target unit to convert to
+     * @return a new QuantityWeight instance representing the converted weight
+     */
+    public static Quantity<VolumeUnit> demonstrateVolumeConversion(Double value, VolumeUnit fromUnit, VolumeUnit toUnit) {
+        Quantity<VolumeUnit> volume1 = new Quantity<>(value, fromUnit);
+        return volume1.convertTo(toUnit);
+    }
+
+
+    /**
+     * Demonstrate weight conversion from one QuantityWeight instance to another unit
+     * @param volume the QuantityWeight instance to convert
+     * @param toUnit the target unit to convert to
+     * @return a new QuantityWeight instance representing the converted weight
+     */
+    public static Quantity<VolumeUnit> demonstrateVolumeConversion(Quantity<VolumeUnit> volume, VolumeUnit toUnit) {
+        return volume.convertTo(toUnit);
+    }
+
+    /**
+     * Demonstrate addition of second QuantityWeight to first QuantityWeight
+     * @param volume1 the first QuantityWeight instance
+     * @param volume2 the second QuantityWeight instance
+     * @return a new QuantityWeight instance representing the sum of the two
+     */
+    public static Quantity<VolumeUnit> demonstrateVolumeAddition(Quantity<VolumeUnit> volume1, Quantity<VolumeUnit> volume2) {
+        return volume1.add(volume2);
+    }
+
+    /**
+     * Demonstrate addition of second QuantityWeight to first QuantityWeight
+     * with target unit
+     * @param volume1 the first QuantityWeight instance
+     * @param volume2 the second QuantityWeight instance
+     * @param targetUnit the target unit for the result
+     * @return a new Weight instance representing the sum of two weight in target unit
+     */
+    public static Quantity<VolumeUnit> demonstrateVolumeAdditionWithTargetUnit(Quantity<VolumeUnit> volume1, Quantity<VolumeUnit> volume2, VolumeUnit targetUnit) {
+        return volume1.add(volume2, targetUnit);
+    }
+
     /**
      * Main method to demonstrate extended unit support
      * Tests each of the implemented functionalities
@@ -161,5 +230,14 @@ public class QuantityMeasurementApp {
         System.out.println("Demonstrating Weight conversion: " + demonstrateWeightConversion(1.0, WeightUnit.KILOGRAM, WeightUnit.GRAM));
         System.out.println("Demonstrating Weight addition: " + demonstrateWeightAddition(weightInFeet, weightInInches));
         System.out.println("Demonstrating Weight addition with target unit: " + demonstrateWeightAdditionWithTargetUnit(weightInFeet, weightInInches, WeightUnit.GRAM));
+
+        System.out.println("Volume Measurement");
+        Quantity<VolumeUnit> vol1 = new Quantity<>(1.0, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> vol2 = new Quantity<>(1000.0, VolumeUnit.MILLILITRE);
+        System.out.println("Demonstrating Volume equality: " + demonstrateVolumeEquality(vol1, vol2));
+        System.out.println("Demonstrating Volume comparison: " + demonstrateVolumeComparison(vol1, vol2));
+        System.out.println("Demonstrating Volume conversion: " + demonstrateVolumeConversion(1.0, VolumeUnit.LITRE, VolumeUnit.MILLILITRE));
+        System.out.println("Demonstrating Volume addition: " + demonstrateVolumeAddition(vol1, vol2));
+        System.out.println("Demonstrating Volume addition with target unit: " + demonstrateVolumeAdditionWithTargetUnit(vol1, vol2, VolumeUnit.MILLILITRE));
     }
 }
