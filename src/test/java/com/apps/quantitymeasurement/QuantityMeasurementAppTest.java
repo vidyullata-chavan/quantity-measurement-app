@@ -458,7 +458,7 @@ public class QuantityMeasurementAppTest {
     /* Test cases for Quantity<VolumeUnit> Measurement */
     // same value
     @Test
-    public void VolumeTestEquality_KILOGRAM_SameValue() {
+    public void VolumeTestEquality_LITRE_SameValue() {
         Quantity<VolumeUnit> val1 = new Quantity<>(10.00, VolumeUnit.LITRE);
         Quantity<VolumeUnit> val2 = new Quantity<>(10.00, VolumeUnit.LITRE);
         Boolean actual = val1.equals(val2);
@@ -467,7 +467,7 @@ public class QuantityMeasurementAppTest {
     }
 
     @Test
-    public void VolumeTestEquality_GRAM_SameValue() {
+    public void VolumeTestEquality_MILLILITRE_SameValue() {
         Quantity<VolumeUnit> val1 = new Quantity<>(10.00, VolumeUnit.MILLILITRE);
         Quantity<VolumeUnit> val2 = new Quantity<>(10.00, VolumeUnit.MILLILITRE);
         Boolean actual = val1.equals(val2);
@@ -506,7 +506,7 @@ public class QuantityMeasurementAppTest {
 
     // same reference check
     @Test
-    public void VolumeTestEquality_OUNCE_SameReference() {
+    public void VolumeTestEquality_GALLON_SameReference() {
         Quantity<VolumeUnit> val1 = new Quantity<>(10.00, VolumeUnit.GALLON);
         Quantity<VolumeUnit> val2 = val1;
         Boolean actual = val1.equals(val2);
@@ -524,7 +524,7 @@ public class QuantityMeasurementAppTest {
 
     // conversion check
     @Test
-    public void VolumeTestConversion_KGToGram() {
+    public void VolumeTestConversion() {
         Quantity<VolumeUnit> val = demonstrateVolumeConversion(1.00, VolumeUnit.LITRE, VolumeUnit.MILLILITRE);
         Quantity<VolumeUnit> expectedVal = new Quantity<>(1000.00, VolumeUnit.MILLILITRE);
         assertTrue(demonstrateVolumeEquality(val, expectedVal));
