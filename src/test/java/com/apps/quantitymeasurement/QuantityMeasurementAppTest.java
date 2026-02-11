@@ -4,6 +4,7 @@ package test.java.com.apps.quantitymeasurement;
 //import main.java.com.apps.quantitymeasurement.Weight;
 import main.java.com.apps.quantitymeasurement.LengthUnit;
 import main.java.com.apps.quantitymeasurement.Quantity;
+import main.java.com.apps.quantitymeasurement.VolumeUnit;
 import main.java.com.apps.quantitymeasurement.WeightUnit;
 import org.junit.Test;
 
@@ -451,5 +452,100 @@ public class QuantityMeasurementAppTest {
         Quantity<WeightUnit> actual = demonstrateWeightAdditionWithTargetUnit(val1, val2, WeightUnit.KILOGRAM);
         Quantity<WeightUnit> expected = new Quantity<>(3.00, WeightUnit.KILOGRAM);
         assertTrue(demonstrateWeightEquality(actual, expected));
+    }
+
+
+    /* Test cases for Quantity<VolumeUnit> Measurement */
+    // same value
+    @Test
+    public void VolumeTestEquality_LITRE_SameValue() {
+        Quantity<VolumeUnit> val1 = new Quantity<>(10.00, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> val2 = new Quantity<>(10.00, VolumeUnit.LITRE);
+        Boolean actual = val1.equals(val2);
+        Boolean expected = true;
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void VolumeTestEquality_MILLILITRE_SameValue() {
+        Quantity<VolumeUnit> val1 = new Quantity<>(10.00, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> val2 = new Quantity<>(10.00, VolumeUnit.MILLILITRE);
+        Boolean actual = val1.equals(val2);
+        Boolean expected = true;
+        assertEquals(expected, actual);
+    }
+
+    // different value
+    @Test
+    public void VolumeTestEquality_LITRE_DifferentValue() {
+        Quantity<VolumeUnit> val1 = new Quantity<>(10.00, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> val2 = new Quantity<>(20.00, VolumeUnit.LITRE);
+        Boolean actual = val1.equals(val2);
+        Boolean expected = false;
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void VolumeTestEquality_GALLON_DifferentValue() {
+        Quantity<VolumeUnit> val1 = new Quantity<>(10.00, VolumeUnit.GALLON);
+        Quantity<VolumeUnit> val2 = new Quantity<>(20.00, VolumeUnit.GALLON);
+        Boolean actual = val1.equals(val2);
+        Boolean expected = false;
+        assertEquals(expected, actual);
+    }
+
+    // different unit comparison
+    @Test
+    public void VolumeTesEquality_Comparison() {
+        Quantity<VolumeUnit> val1 = new Quantity<>(1000.00, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> val2 = new Quantity<>(1.00, VolumeUnit.LITRE);
+        Boolean actual = val1.equals(val2);
+        Boolean expected = true;
+        assertEquals(expected, actual);
+    }
+
+    // same reference check
+    @Test
+    public void VolumeTestEquality_GALLON_SameReference() {
+        Quantity<VolumeUnit> val1 = new Quantity<>(10.00, VolumeUnit.GALLON);
+        Quantity<VolumeUnit> val2 = val1;
+        Boolean actual = val1.equals(val2);
+        Boolean expected = true;
+        assertEquals(expected, actual);
+    }
+
+    // invalid unit check
+    @Test
+    public void VolumeTestEquality_InvalidUnit_Throws() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            Quantity<VolumeUnit> val1 = new Quantity<>(10.00, VolumeUnit.valueOf("METER"));
+        });
+    }
+
+    // conversion check
+    @Test
+    public void VolumeTestConversion() {
+        Quantity<VolumeUnit> val = demonstrateVolumeConversion(1.00, VolumeUnit.LITRE, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> expectedVal = new Quantity<>(1000.00, VolumeUnit.MILLILITRE);
+        assertTrue(demonstrateVolumeEquality(val, expectedVal));
+    }
+
+    // test addition
+    @Test
+    public void VolumeTestAddition(){
+        Quantity<VolumeUnit> val1 = new Quantity<>(1.00, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> val2 = new Quantity<>(2000.00, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> actual = demonstrateVolumeAddition(val1, val2);
+        Quantity<VolumeUnit> expected = new Quantity<>(3000.00, VolumeUnit.MILLILITRE);
+        assertTrue(demonstrateVolumeEquality(actual, expected));
+    }
+
+    @Test
+    public void VolumeTestAddition_WithTargetUnitSpecified(){
+        Quantity<VolumeUnit> val1 = new Quantity<>(1.00, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> val2 = new Quantity<>(2000.00, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> actual = demonstrateVolumeAdditionWithTargetUnit(val1, val2, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> expected = new Quantity<>(3.00, VolumeUnit.LITRE);
+        assertTrue(demonstrateVolumeEquality(actual, expected));
     }
 }
