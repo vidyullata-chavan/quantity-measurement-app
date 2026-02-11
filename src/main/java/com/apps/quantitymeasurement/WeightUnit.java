@@ -1,14 +1,15 @@
-package main.java.com.apps.quantitymeasurement.constants;
+package main.java.com.apps.quantitymeasurement;
 
-public enum LengthUnit {
-    INCH(1.0),
-    FEET(12.0),
-    YARD(36.0),
-    CM(0.393701);
+public enum WeightUnit implements IMeasurable {
+    KILOGRAM(1000.0),
+    GRAM(1.0),
+    MILLIGRAM(0.001),
+    POUND(453.592),
+    OUNCE(28.3495);
 
     private final double conversionFactor;
 
-    LengthUnit(double conversionFactor) {
+    WeightUnit(double conversionFactor) {
         this.conversionFactor = conversionFactor;
     }
 
@@ -22,5 +23,9 @@ public enum LengthUnit {
 
     public double convertFromBaseToTargetUnit(double baseValue) {
         return Math.round((baseValue / this.getConversionFactor()) * 100.0) / 100.0;
+    }
+
+    public String getUnitName() {
+        return "";
     }
 }
