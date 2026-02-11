@@ -1,8 +1,5 @@
 package main.java.com.apps.quantitymeasurement;
 
-import main.java.com.apps.quantitymeasurement.constants.LengthUnit;
-import main.java.com.apps.quantitymeasurement.constants.WeightUnit;
-
 public class QuantityMeasurementApp {
 
     /**
@@ -11,7 +8,7 @@ public class QuantityMeasurementApp {
      * @param length2 the second QuantityLength instance
      * @return true if the two lengths are equal, false otherwise
      */
-    public static boolean demonstrateLengthEquality(Length length1, Length length2) {
+    public static boolean demonstrateLengthEquality(Quantity<LengthUnit> length1, Quantity<LengthUnit> length2) {
         return length1.equals(length2);
     }
 
@@ -22,7 +19,7 @@ public class QuantityMeasurementApp {
      * @param length2 the second QuantityLength instance
      * @return true if the two lengths are equal, false otherwise
      */
-    public static boolean demonstrateLengthComparison(Length length1, Length length2) {
+    public static boolean demonstrateLengthComparison(Quantity<LengthUnit> length1, Quantity<LengthUnit> length2) {
         return length1.compare(length2);
     }
 
@@ -34,8 +31,8 @@ public class QuantityMeasurementApp {
      * @param toUnit the target unit to convert to
      * @return a new QuantityLength instance representing the converted length
      */
-    public static Length demonstrateLengthConversion(Double value, LengthUnit fromUnit, LengthUnit toUnit) {
-        Length length = new Length(value, fromUnit);
+    public static Quantity<LengthUnit> demonstrateLengthConversion(Double value, LengthUnit fromUnit, LengthUnit toUnit) {
+        Quantity<LengthUnit> length = new Quantity<>(value, fromUnit);
         return length.convertTo(toUnit);
     }
 
@@ -46,7 +43,7 @@ public class QuantityMeasurementApp {
      * @param toUnit the target unit to convert to
      * @return a new QuantityLength instance representing the converted length
      */
-    public static Length demonstrateLengthConversion(Length length, LengthUnit toUnit) {
+    public static Quantity<LengthUnit> demonstrateLengthConversion(Quantity<LengthUnit> length, LengthUnit toUnit) {
         return length.convertTo(toUnit);    
     }
 
@@ -56,7 +53,7 @@ public class QuantityMeasurementApp {
      * @param length2 the second QuantityLength instance
      * @return a new QuantityLength instance representing the sum of the two
      */
-    public static Length demonstrateLengthAddition(Length length1, Length length2) {
+    public static Quantity<LengthUnit> demonstrateLengthAddition(Quantity<LengthUnit> length1, Quantity<LengthUnit> length2) {
         return length1.add(length2);
     }
 
@@ -68,7 +65,7 @@ public class QuantityMeasurementApp {
      * @param targetUnit the target unit for the result
      * @return a new Length instance representing the sum of two length in target unit
      */
-    public static Length demonstrateLengthAdditionWithTargetUnit(Length length1, Length length2, LengthUnit targetUnit) {
+    public static Quantity<LengthUnit> demonstrateLengthAdditionWithTargetUnit(Quantity<LengthUnit> length1, Quantity<LengthUnit> length2, LengthUnit targetUnit) {
         return length1.add(length2, targetUnit);
     }
 
@@ -80,7 +77,7 @@ public class QuantityMeasurementApp {
      * @param weight2 the second QuantityWeight instance
      * @return true if the two weights are equal, false otherwise
      */
-    public static boolean demonstrateWeightEquality(Weight weight1, Weight weight2) {
+    public static boolean demonstrateWeightEquality(Quantity<WeightUnit> weight1, Quantity<WeightUnit> weight2) {
         return weight1.equals(weight2);
     }
 
@@ -91,7 +88,7 @@ public class QuantityMeasurementApp {
      * @param weight2 the second QuantityWeight instance
      * @return true if the two weights are equal, false otherwise
      */
-    public static boolean demonstrateWeightComparison(Weight weight1, Weight weight2) {
+    public static boolean demonstrateWeightComparison(Quantity<WeightUnit> weight1, Quantity<WeightUnit> weight2) {
         return weight1.compare(weight2);
     }
 
@@ -103,8 +100,8 @@ public class QuantityMeasurementApp {
      * @param toUnit the target unit to convert to
      * @return a new QuantityWeight instance representing the converted weight
      */
-    public static Weight demonstrateWeightConversion(Double value, WeightUnit fromUnit, WeightUnit toUnit) {
-        Weight weight = new Weight(value, fromUnit);
+    public static Quantity<WeightUnit> demonstrateWeightConversion(Double value, WeightUnit fromUnit, WeightUnit toUnit) {
+        Quantity<WeightUnit> weight = new Quantity<>(value, fromUnit);
         return weight.convertTo(toUnit);
     }
 
@@ -115,7 +112,7 @@ public class QuantityMeasurementApp {
      * @param toUnit the target unit to convert to
      * @return a new QuantityWeight instance representing the converted weight
      */
-    public static Weight demonstrateWeightConversion(Weight weight, WeightUnit toUnit) {
+    public static Quantity<WeightUnit> demonstrateWeightConversion(Quantity<WeightUnit> weight, WeightUnit toUnit) {
         return weight.convertTo(toUnit);
     }
 
@@ -125,7 +122,7 @@ public class QuantityMeasurementApp {
      * @param weight2 the second QuantityWeight instance
      * @return a new QuantityWeight instance representing the sum of the two
      */
-    public static Weight demonstrateWeightAddition(Weight weight1, Weight weight2) {
+    public static Quantity<WeightUnit> demonstrateWeightAddition(Quantity<WeightUnit> weight1, Quantity<WeightUnit> weight2) {
         return weight1.add(weight2);
     }
 
@@ -137,7 +134,7 @@ public class QuantityMeasurementApp {
      * @param targetUnit the target unit for the result
      * @return a new Weight instance representing the sum of two weight in target unit
      */
-    public static Weight demonstrateWeightAdditionWithTargetUnit(Weight weight1, Weight weight2, WeightUnit targetUnit) {
+    public static Quantity<WeightUnit> demonstrateWeightAdditionWithTargetUnit(Quantity<WeightUnit> weight1, Quantity<WeightUnit> weight2, WeightUnit targetUnit) {
         return weight1.add(weight2, targetUnit);
     }
 
@@ -148,8 +145,8 @@ public class QuantityMeasurementApp {
      */
     public static void main(String[] args) {
         System.out.println("Length Measurement");
-        Length lengthInFeet = new Length(1.0, LengthUnit.FEET);
-        Length lengthInInches = new Length(12.0, LengthUnit.INCH);
+        Quantity<LengthUnit> lengthInFeet = new Quantity<>(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> lengthInInches = new Quantity<>(12.0, LengthUnit.INCH);
         System.out.println("Demonstrating Length equality: " + demonstrateLengthEquality(lengthInFeet, lengthInInches));
         System.out.println("Demonstrating Length comparison: " + demonstrateLengthComparison(lengthInFeet, lengthInInches));
         System.out.println("Demonstrating Length conversion: " + demonstrateLengthConversion(1.0, LengthUnit.FEET, LengthUnit.INCH));
@@ -157,8 +154,8 @@ public class QuantityMeasurementApp {
         System.out.println("Demonstrating Length addition with target unit: " + demonstrateLengthAdditionWithTargetUnit(lengthInFeet, lengthInInches, LengthUnit.FEET));
 
         System.out.println("Weight Measurement");
-        Weight weightInFeet = new Weight(1.0, WeightUnit.KILOGRAM);
-        Weight weightInInches = new Weight(1000.0, WeightUnit.GRAM);
+        Quantity<WeightUnit> weightInFeet = new Quantity<>(1.0, WeightUnit.KILOGRAM);
+        Quantity<WeightUnit> weightInInches = new Quantity<>(1000.0, WeightUnit.GRAM);
         System.out.println("Demonstrating Weight equality: " + demonstrateWeightEquality(weightInFeet, weightInInches));
         System.out.println("Demonstrating Weight comparison: " + demonstrateWeightComparison(weightInFeet, weightInInches));
         System.out.println("Demonstrating Weight conversion: " + demonstrateWeightConversion(1.0, WeightUnit.KILOGRAM, WeightUnit.GRAM));

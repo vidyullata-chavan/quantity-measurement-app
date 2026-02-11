@@ -1,14 +1,20 @@
 package main.java.com.apps.quantitymeasurement;
 
-import main.java.com.apps.quantitymeasurement.constants.WeightUnit;
-
-public class Weight {
+public class Quantity<U extends IMeasurable> {
     private final double value;
-    private final WeightUnit unit;
+    private final U unit;
 
-    public Weight(double value, WeightUnit unit) {
+    public Quantity(double value, U unit) {
         this.value = value;
         this.unit = unit;
+    }
+
+    public double getValue() {
+        return value;
+    }
+
+    public U getUnit() {
+        return unit;
     }
 
     /**
@@ -21,29 +27,30 @@ public class Weight {
     }
 
     /**
-     * Compares two {@code Length} objects for equality based on their unit values
+     * Compares two {@code Quantity<U>} objects for equality based on their unit values
      * @param thatLength the object to compare with
      * @return {@code true} if both represents same physical distance in inches {@code false} otherwise
      */
-    public boolean compare(Weight thatLength) {
+    public boolean compare(Quantity<U> thatLength) {
         double thisInBase = this.convertToBaseUnit();
         double thatInBase = thatLength.convertToBaseUnit();
         return Double.compare(thisInBase, thatInBase) == 0;
     }
 
     /**
-     * Checks equality between this {@code Length} and another object
-     * @param obj to compare with this {@code Length}
+     * Checks equality between this {@code Quantity<U>} and another object
+     * @param obj to compare with this {@code Quantity<U>}
      * @return {@code true} if both represent same length in base unit (inches), {@code false} otherwise
      */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
-        if (unit == null || ((Weight) obj).unit == null) {
+
+        if (unit == null || ((Quantity<U>) obj).unit == null) {
             throw new IllegalArgumentException("Target unit must not be null");
         }
-        Weight thatLength = (Weight) obj;
+        Quantity<U> thatLength = (Quantity<U>) obj;
         return this.compare(thatLength);
     }
 
@@ -56,37 +63,37 @@ public class Weight {
     /**
      * Convert this length to the specified target unit
      * @param targetUnit the unit to convert this length into; must not be null
-     * @return a new {@code Length} representing the same physical length in {@code targetUnit}
+     * @return a new {@code Quantity<U>} representing the same physical length in {@code targetUnit}
      * with the numeric value rounded to two decimal places
      * @throws IllegalArgumentException if {@code targetUnit} is null
      */
-    public Weight convertTo(WeightUnit targetUnit) {
+    public Quantity<U> convertTo(U targetUnit) {
         if (targetUnit == null) {
             throw new IllegalArgumentException("Target unit must not be null");
         }
         double valueInBase = this.convertToBaseUnit();
-        return new Weight(convertFromBaseToTargetUnit(valueInBase, targetUnit), targetUnit);
+        return new Quantity<U>(convertFromBaseToTargetUnit(valueInBase, targetUnit), targetUnit);
     }
 
     /**
-     * Adds another {@code Length} to this one
-     * @param thatLength the {@code Length} to add
-     * @return a new {@code Length} representing the sum in base unit
+     * Adds another {@code Quantity<U>} to this one
+     * @param thatLength the {@code Quantity<U>} to add
+     * @return a new {@code Quantity<U>} representing the sum in base unit
      */
-    public Weight add(Weight thatLength) {
+    public Quantity<U> add(Quantity<U> thatLength) {
         if (thatLength == null) {
-            throw new IllegalArgumentException("Length to add must not be null");
+            throw new IllegalArgumentException("Quantity<U> to add must not be null");
         }
-        return addAndConvert(thatLength, WeightUnit.KILOGRAM);
+        return addAndConvert(thatLength, unit);
     }
 
     /**
      * Adding length to this length with target unit specification
-     * @param length the {@code Length} to add
+     * @param length the {@code Quantity<U>} to add
      * @param targetUnit the unit to return the sum in
-     * @return a new {@code Length} representing the sum in specified target unit
+     * @return a new {@code Quantity<U>} representing the sum in specified target unit
      */
-    public Weight add(Weight length, WeightUnit targetUnit) {
+    public Quantity<U> add(Quantity<U> length, U targetUnit) {
         if (targetUnit == null) {
             throw new IllegalArgumentException("Target unit must not be null");
         }
@@ -95,16 +102,16 @@ public class Weight {
 
     /**
      * Private utility method to perform addition conversion on base unit value
-     * Used by add {@link #add(Weight)} and {}
-     * @param length the {@code Length} to add
+     * Used by add {@link Quantity<U>)} and {}
+     * @param length the {@code Quantity<U>} to add
      * @param targetUnit the unit to return the sum in
-     * @return a new {@code Length} representing the sum in specified target unit
+     * @return a new {@code Quantity<U>} representing the sum in specified target unit
      */
-    private Weight addAndConvert(Weight length, WeightUnit targetUnit) {
+    private Quantity<U> addAndConvert(Quantity<U> length, U targetUnit) {
         double thisInBase = this.convertToBaseUnit();
         double thatInBase = length.convertToBaseUnit();
         double sumInBase = thisInBase + thatInBase;
-        return new Weight(convertFromBaseToTargetUnit(sumInBase, targetUnit), targetUnit);
+        return new Quantity<U>(convertFromBaseToTargetUnit(sumInBase, targetUnit), targetUnit);
     }
 
 
@@ -115,13 +122,13 @@ public class Weight {
      * @param targetUnit the unit to convert the length into
      * @return the converted length value in the target unit, rounded to two decimal places
      */
-    private double convertFromBaseToTargetUnit(double lengthInInches, WeightUnit targetUnit) {
+    private double convertFromBaseToTargetUnit(double lengthInInches, U targetUnit) {
         return targetUnit.convertFromBaseToTargetUnit(lengthInInches);
     }
 
     @Override
     public String toString() {
-        return "Length{" +
+        return "Quantity<U>{" +
                 "value=" + value +
                 ", unit=" + unit +
                 '}';
@@ -129,12 +136,12 @@ public class Weight {
 
     // main method for standalone testing
     public static void main(String[] args) {
-        Weight lengthInFeet = new Weight(1.0, WeightUnit.KILOGRAM);
-        Weight lengthInInches = new Weight(1000.0, WeightUnit.GRAM);
+        Quantity<LengthUnit> lengthInFeet = new Quantity<>(1.0, LengthUnit.YARD);
+        Quantity<LengthUnit> lengthInInches = new Quantity<>(12.0, LengthUnit.INCH);
 
-        System.out.println("Comparing 1 kg and 100 gram: " + lengthInFeet.compare(lengthInInches));
+        System.out.println("Comparing 1 yard and 12 inches: " + lengthInFeet.compare(lengthInInches));
 
-        Weight convertedLength = lengthInFeet.convertTo(WeightUnit.GRAM);
-        System.out.println("1 kg in grams: " + convertedLength);
+        Quantity<LengthUnit> convertedLength = lengthInFeet.convertTo(LengthUnit.INCH);
+        System.out.println("1 yard in inches: " + convertedLength);
     }
 }
