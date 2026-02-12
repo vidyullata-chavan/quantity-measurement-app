@@ -101,6 +101,56 @@ public class Quantity<U extends IMeasurable> {
     }
 
     /**
+     * Divides another {@code Quantity<U>} to this one
+     * @param thatLength the {@code Quantity<U>} to divide
+     * @return a new {@code Quantity<U>} representing the division in base unit
+     */
+    public Quantity<U> divide(Quantity<U> thatLength) {
+        if (thatLength == null) {
+            throw new IllegalArgumentException("Quantity<U> to divide must not be null");
+        }
+        return divideAndConvert(thatLength, unit);
+    }
+
+    /**
+     * Dividing length to this length with target unit specification
+     * @param length the {@code Quantity<U>} to divide
+     * @param targetUnit the unit to return the division in
+     * @return a new {@code Quantity<U>} representing the division in specified target unit
+     */
+    public Quantity<U> divide(Quantity<U> length, U targetUnit) {
+        if (targetUnit == null) {
+            throw new IllegalArgumentException("Target unit must not be null");
+        }
+        return divideAndConvert(length, targetUnit);
+    }
+
+    /**
+     * Subtracts another {@code Quantity<U>} to this one
+     * @param thatLength the {@code Quantity<U>} to subtract
+     * @return a new {@code Quantity<U>} representing the subtraction in base unit
+     */
+    public Quantity<U> subtract(Quantity<U> thatLength) {
+        if (thatLength == null) {
+            throw new IllegalArgumentException("Quantity<U> to subtract must not be null");
+        }
+        return subtractAndConvert(thatLength, unit);
+    }
+
+    /**
+     * Subtracting length to this length with target unit specification
+     * @param length the {@code Quantity<U>} to subtract
+     * @param targetUnit the unit to return the subtraction in
+     * @return a new {@code Quantity<U>} representing the subtraction in specified target unit
+     */
+    public Quantity<U> subtract(Quantity<U> length, U targetUnit) {
+        if (targetUnit == null) {
+            throw new IllegalArgumentException("Target unit must not be null");
+        }
+        return subtractAndConvert(length, targetUnit);
+    }
+
+    /**
      * Private utility method to perform addition conversion on base unit value
      * Used by add {@link Quantity<U>)} and {}
      * @param length the {@code Quantity<U>} to add
@@ -112,6 +162,39 @@ public class Quantity<U extends IMeasurable> {
         double thatInBase = length.convertToBaseUnit();
         double sumInBase = thisInBase + thatInBase;
         return new Quantity<U>(convertFromBaseToTargetUnit(sumInBase, targetUnit), targetUnit);
+    }
+
+    /**
+     * Private utility method to perform subtraction conversion on base unit value
+     * Used by add {@link Quantity<U>)} and {}
+     * @param length the {@code Quantity<U>} to add
+     * @param targetUnit the unit to return the subtraction in
+     * @return a new {@code Quantity<U>} representing the sum in specified target unit
+     */
+    private Quantity<U> subtractAndConvert(Quantity<U> length, U targetUnit) {
+        double thisInBase = this.convertToBaseUnit();
+        double thatInBase = length.convertToBaseUnit();
+        double result = thisInBase - thatInBase;
+        return new Quantity<U>(convertFromBaseToTargetUnit(result, targetUnit), targetUnit);
+    }
+
+    /**
+     * Private utility method to perform division conversion on base unit value
+     * Used by add {@link Quantity<U>)} and {}
+     * @param length the {@code Quantity<U>} to add
+     * @param targetUnit the unit to return the subtraction in
+     * @return a new {@code Quantity<U>} representing the division in specified target unit
+     */
+    private Quantity<U> divideAndConvert(Quantity<U> length, U targetUnit) {
+        double thisInBase = this.convertToBaseUnit();
+        double thatInBase = length.convertToBaseUnit();
+        double result = 0;
+        try {
+            result = thisInBase / thatInBase;
+        } catch (ArithmeticException e) {
+            System.out.println("ArithmeticException occurred: " + e.getMessage());
+        }
+        return new Quantity<U>(convertFromBaseToTargetUnit(result, targetUnit), targetUnit);
     }
 
 
@@ -136,12 +219,6 @@ public class Quantity<U extends IMeasurable> {
 
     // main method for standalone testing
     public static void main(String[] args) {
-        Quantity<LengthUnit> lengthInFeet = new Quantity<>(1.0, LengthUnit.YARD);
-        Quantity<LengthUnit> lengthInInches = new Quantity<>(12.0, LengthUnit.INCH);
-
-        System.out.println("Comparing 1 yard and 12 inches: " + lengthInFeet.compare(lengthInInches));
-
-        Quantity<LengthUnit> convertedLength = lengthInFeet.convertTo(LengthUnit.INCH);
-        System.out.println("1 yard in inches: " + convertedLength);
+        System.out.println("Generic quantity class which supports addition, subtraction and division.");
     }
 }
