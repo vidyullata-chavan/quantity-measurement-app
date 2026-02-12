@@ -322,6 +322,44 @@ public class QuantityMeasurementAppTest {
         assertTrue(demonstrateLengthEquality(actual, expected));
     }
 
+    // test Subtraction
+    @Test
+    public void LengthTestSubtraction_FeetAndInch(){
+        Quantity<LengthUnit> val1 = new Quantity<>(2.00, LengthUnit.FEET);
+        Quantity<LengthUnit> val2 = new Quantity<>(12.00, LengthUnit.INCH);
+        Quantity<LengthUnit> actual = demonstrateLengthSubtraction(val1, val2);
+        Quantity<LengthUnit> expected = new Quantity<>(1.00, LengthUnit.FEET);
+        assertTrue(demonstrateLengthEquality(actual, expected));
+    }
+
+    @Test
+    public void LengthTestSubtraction_FeetAndInch_WithTargetUnitSpecified(){
+        Quantity<LengthUnit> val1 = new Quantity<>(2.00, LengthUnit.FEET);
+        Quantity<LengthUnit> val2 = new Quantity<>(24.00, LengthUnit.INCH);
+        Quantity<LengthUnit> actual = demonstrateLengthSubtractionWithTargetUnit(val1, val2, LengthUnit.FEET);
+        Quantity<LengthUnit> expected = new Quantity<>(0.00, LengthUnit.FEET);
+        assertTrue(demonstrateLengthEquality(actual, expected));
+    }
+
+    // test Division
+    @Test
+    public void LengthTestDivision_FeetAndInch(){
+        Quantity<LengthUnit> val1 = new Quantity<>(2.00, LengthUnit.FEET);
+        Quantity<LengthUnit> val2 = new Quantity<>(2.00, LengthUnit.INCH);
+        Quantity<LengthUnit> actual = demonstrateLengthDivision(val1, val2);
+        Quantity<LengthUnit> expected = new Quantity<>(1.00, LengthUnit.FEET);
+        assertTrue(demonstrateLengthEquality(actual, expected));
+    }
+
+    @Test
+    public void LengthTestDivision_FeetAndInch_WithTargetUnitSpecified(){
+        Quantity<LengthUnit> val1 = new Quantity<>(2.00, LengthUnit.FEET);
+        Quantity<LengthUnit> val2 = new Quantity<>(2.00, LengthUnit.INCH);
+        Quantity<LengthUnit> actual = demonstrateLengthDivisionWithTargetUnit(val1, val2, LengthUnit.FEET);
+        Quantity<LengthUnit> expected = new Quantity<>(1.00, LengthUnit.FEET);
+        assertTrue(demonstrateLengthEquality(actual, expected));
+    }
+
 
     /* Test cases for Quantity<WeightUnit> Measurement */
     // same value
@@ -454,6 +492,45 @@ public class QuantityMeasurementAppTest {
         assertTrue(demonstrateWeightEquality(actual, expected));
     }
 
+    // test Subtraction
+    @Test
+    public void WeightTestSubtraction_KGAndGram(){
+        Quantity<WeightUnit> val1 = new Quantity<>(3.00, WeightUnit.KILOGRAM);
+        Quantity<WeightUnit> val2 = new Quantity<>(2000.00, WeightUnit.GRAM);
+        Quantity<WeightUnit> actual = demonstrateWeightSubtraction(val1, val2);
+        Quantity<WeightUnit> expected = new Quantity<>(1000.00, WeightUnit.GRAM);
+        assertTrue(demonstrateWeightEquality(actual, expected));
+    }
+
+    @Test
+    public void WeightTestSubtraction_FeetAndInch_WithTargetUnitSpecified(){
+        Quantity<WeightUnit> val1 = new Quantity<>(3.00, WeightUnit.KILOGRAM);
+        Quantity<WeightUnit> val2 = new Quantity<>(2000.00, WeightUnit.GRAM);
+        Quantity<WeightUnit> actual = demonstrateWeightSubtractionWithTargetUnit(val1, val2, WeightUnit.KILOGRAM);
+        Quantity<WeightUnit> expected = new Quantity<>(1.00, WeightUnit.KILOGRAM);
+        assertTrue(demonstrateWeightEquality(actual, expected));
+    }
+
+
+    // test Division
+    @Test
+    public void WeightTestDivision_KGAndGram(){
+        Quantity<WeightUnit> val1 = new Quantity<>(2.00, WeightUnit.KILOGRAM);
+        Quantity<WeightUnit> val2 = new Quantity<>(2.00, WeightUnit.GRAM);
+        Quantity<WeightUnit> actual = demonstrateWeightDivision(val1, val2);
+        Quantity<WeightUnit> expected = new Quantity<>(1000.00, WeightUnit.GRAM);
+        assertTrue(demonstrateWeightEquality(actual, expected));
+    }
+
+    @Test
+    public void WeightTestDivision_FeetAndInch_WithTargetUnitSpecified(){
+        Quantity<WeightUnit> val1 = new Quantity<>(2.00, WeightUnit.KILOGRAM);
+        Quantity<WeightUnit> val2 = new Quantity<>(2.00, WeightUnit.GRAM);
+        Quantity<WeightUnit> actual = demonstrateWeightDivisionWithTargetUnit(val1, val2, WeightUnit.KILOGRAM);
+        Quantity<WeightUnit> expected = new Quantity<>(1.00, WeightUnit.KILOGRAM);
+        assertTrue(demonstrateWeightEquality(actual, expected));
+    }
+
 
     /* Test cases for Quantity<VolumeUnit> Measurement */
     // same value
@@ -546,6 +623,44 @@ public class QuantityMeasurementAppTest {
         Quantity<VolumeUnit> val2 = new Quantity<>(2000.00, VolumeUnit.MILLILITRE);
         Quantity<VolumeUnit> actual = demonstrateVolumeAdditionWithTargetUnit(val1, val2, VolumeUnit.MILLILITRE);
         Quantity<VolumeUnit> expected = new Quantity<>(3.00, VolumeUnit.LITRE);
+        assertTrue(demonstrateVolumeEquality(actual, expected));
+    }
+
+    // test Subtraction
+    @Test
+    public void VolumeTestSubtraction(){
+        Quantity<VolumeUnit> val1 = new Quantity<>(1.00, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> val2 = new Quantity<>(2000.00, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> actual = demonstrateVolumeSubtraction(val1, val2);
+        Quantity<VolumeUnit> expected = new Quantity<>(-1000.00, VolumeUnit.MILLILITRE);
+        assertTrue(demonstrateVolumeEquality(actual, expected));
+    }
+
+    @Test
+    public void VolumeTestSubtraction_WithTargetUnitSpecified(){
+        Quantity<VolumeUnit> val1 = new Quantity<>(1.00, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> val2 = new Quantity<>(2000.00, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> actual = demonstrateVolumeSubtractionWithTargetUnit(val1, val2, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> expected = new Quantity<>(-1.00, VolumeUnit.LITRE);
+        assertTrue(demonstrateVolumeEquality(actual, expected));
+    }
+
+    // test Division
+    @Test
+    public void VolumeTestDivision(){
+        Quantity<VolumeUnit> val1 = new Quantity<>(2.00, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> val2 = new Quantity<>(2000.00, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> actual = demonstrateVolumeDivision(val1, val2);
+        Quantity<VolumeUnit> expected = new Quantity<>(1000.00, VolumeUnit.MILLILITRE);
+        assertTrue(demonstrateVolumeEquality(actual, expected));
+    }
+
+    @Test
+    public void VolumeTestDivision_WithTargetUnitSpecified(){
+        Quantity<VolumeUnit> val1 = new Quantity<>(3.00, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> val2 = new Quantity<>(2000.00, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> actual = demonstrateVolumeDivisionWithTargetUnit(val1, val2, VolumeUnit.MILLILITRE);
+        Quantity<VolumeUnit> expected = new Quantity<>(1.50, VolumeUnit.LITRE);
         assertTrue(demonstrateVolumeEquality(actual, expected));
     }
 }
